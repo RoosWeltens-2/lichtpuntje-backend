@@ -1,0 +1,21 @@
+{
+  "name": "lichtpuntje-backend",
+  "version": "1.0.0",
+  "description": "Backend voor Lichtpuntje: complimenten bewaren en ophalen",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "node --watch-path=src src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.14.1"
+  }
+}
