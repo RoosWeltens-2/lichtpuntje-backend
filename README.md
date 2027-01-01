@@ -62,8 +62,9 @@ Antwoord (status 201):
 ```
 
 - `flowerId` is verplichte tekst en mag niet alleen uit spaties bestaan.
-- `naam` en `compliment` worden nog niet gecontroleerd op leeg zijn of lengte.
-- Spaties vooraan en achteraan worden weggehaald.
+- `naam` is verplicht en mag maximaal 40 tekens lang zijn.
+- `compliment` is verplicht en mag maximaal 120 tekens lang zijn.
+- Spaties vooraan en achteraan worden eerst weggehaald. Enkel spaties telt dus als leeg.
 - Elke `flowerId` kan maar één keer gebruikt worden.
 
 ### GET /compliments
@@ -94,7 +95,7 @@ Een fout ziet er altijd zo uit: `{ "error": "uitleg" }`
 
 | Status | Betekenis |
 | --- | --- |
-| 400 | `flowerId` ontbreekt of is leeg, of de aanvraag is ongeldig |
+| 400 | `flowerId`, `naam` of `compliment` ontbreekt of is leeg, `naam` of `compliment` is te lang, of de aanvraag is ongeldig |
 | 404 | Het compliment of de route bestaat niet |
 | 409 | Deze `flowerId` is al gebruikt |
 | 500 | Er ging iets mis op de server |
