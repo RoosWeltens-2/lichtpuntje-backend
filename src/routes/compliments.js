@@ -19,9 +19,14 @@ router.post("/", async (req, res) => {
     if (err.code === 11000 && err.keyPattern?.flowerId) {
       return res.status(409).json({ error: "Deze bloem is al gebruikt." });
     }
-    // Mongoose kan een waarde niet opslaan, bijvoorbeeld een object in plaats van tekst
+    // De controles in het model zijn niet gelukt: toon alleen de eerste melding
     if (err.name === "ValidationError") {
-      return res.status(400).json({ error: "Ongeldige aanvraag." });
+      const firstError = Object.values(err.errors)[0];
+      // CastError = verkeerd type, bijvoorbeeld een object in plaats van tekst
+      if (firstError.name === "CastError") {
+        return res.status(400).json({ error: "Ongeldige aanvraag." });
+      }
+      return res.status(400).json({ error: firstError.message });
     }
     throw err;
   }
